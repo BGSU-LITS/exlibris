@@ -264,3 +264,55 @@ prm-spinner.dark-on-light .diamond {
 prm-spinner.half-transparent .diamond {
     background-color: #fd5000;
 }
+
+/* Move Map It button past the availability arrow. */
+.search-result-availability-line-wrapper .springy-button-div {
+  margin-left: 24px;
+}
+
+/* Hide Locate button. */
+:is(prm-location, prm-location-items) .stack-map {
+    display: none;
+}
+
+/* Improve appearance of LibMaps popup. */
+.springy-underlay .springy-modal {
+    border-radius: 20px;
+    font-family: inherit;
+}
+
+.springy-underlay .springy-header {
+    margin: 0;
+    padding: 12px 0 12px .75rem;
+}
+
+.springy-underlay .springy-header h1 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 0;
+    max-width: 100%;
+}
+
+.springy-underlay .springy-header-buttons {
+    white-space: nowrap;
+}
+
+.springy-underlay .springy-header-buttons button {
+    font-size: 1.25rem;
+    line-height: 1.25;
+    padding: 0 .75rem;
+}
+
+.springy-underlay .springy-header-buttons svg {
+    vertical-align: unset;
+}
+
+@media screen and (width < 768px) {
+    .springy-underlay .springy-modal {
+        border-radius: 0;
+        height: 100%;
+        margin-top: 0;
+        width: 100%;
+    }
+}

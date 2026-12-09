@@ -83,20 +83,20 @@
 
         // 2. Allow link to read article online.
         articleLinkViaUnpaywallEnabled: true,
-        articleLinkViaUnpaywallText: 'Read Article (via Unpaywall)',        
+        articleLinkViaUnpaywallText: 'Read Article (via Unpaywall)',
 
         // 3. Allow link to download PDF of an accepted manuscript.
         articleAcceptedManuscriptPDFViaUnpaywallEnabled: true,
         articleAcceptedManuscriptPDFViaUnpaywallText: 'Download PDF (Accepted Manuscript via Unpaywall)',
 
-        // 4. Allow link to read an accepted manuscript online.        
+        // 4. Allow link to read an accepted manuscript online.
         articleAcceptedManuscriptArticleLinkViaUnpaywallEnabled: false,
-        articleAcceptedManuscriptArticleLinkViaUnpaywallText: 'Read Article (Accepted Manuscript via Unpaywall)',       
+        articleAcceptedManuscriptArticleLinkViaUnpaywallText: 'Read Article (Accepted Manuscript via Unpaywall)',
     };
 
     browzine.script = document.createElement('script');
     browzine.script.src = 'https://s3.amazonaws.com/browzine-adapters/primo/browzine-primo-adapter.js';
-    document.head.appendChild(browzine.script);   
+    document.head.appendChild(browzine.script);
 
     // Load proactive chat script.
     const script = document.createElement('script');
@@ -115,6 +115,12 @@
 
     document.head.appendChild(script);
 
+    // Load LibMaps integration.
+    const libmaps = document.createElement('script');
+    libmaps.src = 'https://bgsu.libcal.com/libmaps/primo';
+
+    document.head.appendChild(libmaps);
+
     // Create Angular components to customize view.
     const app = angular.module('viewCustom', ['angularLoad']);
 
@@ -126,8 +132,8 @@
         controller: function($scope) {
             window.browzine.primo.searchResult($scope);
         },
-    });  
-    
+    });
+
     // Add top bar to standalone login page.
     app.component('prmStandAloneLoginAfter', {
         template: `<prm-topbar></prm-topbar>`
@@ -309,27 +315,10 @@
     app.component('prmCitationAfter', callActions);
     app.component('prmPermalinkAfter', callActions);
 
-    // Add full URL as param to Report a Problem links in Alma Viewit Items.
-    app.component('prmAlmaViewitItemsAfter', {
-        controller($scope) {
-            this.$onInit = function() {
-                // Specify links to modify, up through start of query.
-                const pre = 'https://lib.bgsu.edu/problem/?';
-                const url = encodeURIComponent(window.location.href);
-                const services = $scope.$parent.$ctrl.services;
-
-                for (let count = 0; count < services.length; count++) {
-                    services[count].serviceUrl = services[count].serviceUrl.
-                        replace(pre, pre + 'url=' + url + '&');
-                }
-            };
-        },
-    });
-
-    // Add full URL as param to Report a Problem links in Links section.
-    app.component('prmServiceLinksAfter', {
+    // Add full URL as param to Report a Problem links.
+    const reportProblem = {
         controller($element) {
-            this.$onInit = function() {
+            this.$onInit = function () {
                 const observe = $element[0].parentElement;
 
                 const observer = new MutationObserver(() => {
@@ -348,8 +337,11 @@
                 observer.observe(observe, { childList: true, subtree: true });
             };
         },
-    });
+    };
 
+    app.component('prmAlmaViewitItemsAfter', reportProblem);
+    app.component('almaHowovpAfter', reportProblem);
+    app.component('prmServiceLinksAfter', reportProblem);
 
     // Prevent clicks of items from toggling details to make selection easier.
     app.component('prmLocationItemAfter', {
@@ -391,7 +383,7 @@
         controller($scope) {
             this.$onInit = function() {
                 $scope.$parent.$ctrl._pickupMembersField.options[0].label =
-                    'My Home Insitution (BGSU)';
+                    'My Home Institution (BGSU)';
             };
         },
     });

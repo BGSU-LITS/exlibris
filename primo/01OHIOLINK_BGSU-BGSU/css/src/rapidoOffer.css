@@ -144,8 +144,3 @@
     border: none;
     color: inherit;
 }
-
-/* Hide sharing section if there is no sharing available. */
-#rapidoOffer:has(prm-rapido-no-offer-message) {
-    display: none;
-}
