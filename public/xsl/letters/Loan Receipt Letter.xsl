@@ -85,6 +85,7 @@
                     </xsl:for-each>
                 </table>
                 <xsl:call-template name="sincerely">
+                    <xsl:with-param name="questions"></xsl:with-param>
                     <xsl:with-param name="sincerely">@@sincerely@@</xsl:with-param>
                     <xsl:with-param name="department">@@department@@</xsl:with-param>
                 </xsl:call-template><!-- mailReason.xsl -->

@@ -194,6 +194,7 @@
                     </p>
                 </xsl:if>
                 <xsl:call-template name="sincerely">
+                    <xsl:with-param name="questions"></xsl:with-param>
                     <xsl:with-param name="sincerely">@@Type_1_Sincerely@@</xsl:with-param>
                     <xsl:with-param name="department"><xsl:value-of select="notification_data/library/name" /></xsl:with-param>
                 </xsl:call-template><!-- mailReason.xsl -->

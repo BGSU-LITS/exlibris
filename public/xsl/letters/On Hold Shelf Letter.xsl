@@ -64,6 +64,7 @@
                     </p>
 				</xsl:if>
                 <xsl:call-template name="sincerely">
+                    <xsl:with-param name="questions"></xsl:with-param>
                     <xsl:with-param name="sincerely">@@sincerely@@</xsl:with-param>
                     <xsl:with-param name="department">
                         <xsl:choose>

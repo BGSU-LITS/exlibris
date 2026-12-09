@@ -16,8 +16,14 @@
         </xsl:for-each>
     </xsl:template>
     <xsl:template name="sincerely">
+        <xsl:param name="questions">
+            <p>If you have any questions, please reply to this email.</p>
+        </xsl:param>
         <xsl:param name="sincerely"/>
         <xsl:param name="department"/>
+        <xsl:if test="$questions!=''">
+            <xsl:copy-of select="$questions"/>
+        </xsl:if>
         <xsl:if test="$department!=''">
             <p>
                 <xsl:if test="$sincerely!=''">

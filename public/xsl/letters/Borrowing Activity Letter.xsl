@@ -26,7 +26,10 @@
                 <xsl:call-template name="senderReceiver"/><!-- SenderReceiver.xsl -->
                 <xsl:call-template name="toWhomIsConcerned"/><!-- mailReason.xsl -->
     			<xsl:if test="notification_data/item_loans/item_loan or notification_data/overdue_item_loans/item_loan">
-                    <p>@@reminder_message@@</p>
+                    <p>
+                        @@reminder_message@@
+                        You may be able to <a href="https://librarysearch.bgsu.edu/discovery/account?vid=01OHIOLINK_BGSU:BGSU">renew</a> any that are due soon.
+                    </p>
     	            <xsl:if test="notification_data/overdue_loans_by_library/library_loans_for_display">
                         <div class="indent">
                             <div class="h1">@@overdue_loans@@</div>
@@ -82,6 +85,7 @@
                         </div>
 	    			</xsl:if>
 			    </xsl:if>
+				<!-- kloor 2026-07-02: Disable display of fine/fee debt.
 			    <xsl:if test="notification_data/organization_fee_list/string">
                     <div class="indent">
                         <div class="h1">@@debt_message@@</div>
@@ -92,6 +96,7 @@
                     <p><strong>@@total@@ <xsl:value-of select="notification_data/total_fee"/></strong></p>
                     <p><strong>@@please_pay_message@@</strong></p>
                 </xsl:if>
+                -->
                 <xsl:call-template name="sincerely">
                     <xsl:with-param name="sincerely">@@sincerely@@</xsl:with-param>
                     <xsl:with-param name="department">@@department@@</xsl:with-param>

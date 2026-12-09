@@ -46,7 +46,7 @@
 
 				<p>
 					<strong>@@your_account_balance_will_be_credited@@:</strong>
-					<br />
+					<br />If your bursar bill has been charged for the loss of this item, you should receive a credit within approximately five business days.
 					@@bellow_details_charges_credits_due@@
 				</p>
 

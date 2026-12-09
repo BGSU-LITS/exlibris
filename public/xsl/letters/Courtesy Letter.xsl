@@ -6,6 +6,37 @@
     <xsl:include href="footer.xsl"/>
     <xsl:include href="style.xsl"/>
     <xsl:include href="recordTitle.xsl"/>
+    <xsl:template name="formatDateTime">
+        <xsl:param name="datetime"/>
+        <xsl:variable name="match" select="'^([0-9]{2})/([0-9]{2})/([0-9]{4}) ([0-9]{2}):([0-9]{2})(?::([0-9]{2}))?(.*)$'"/>
+        <xsl:choose>
+            <xsl:when test="matches($datetime, $match)">
+                <xsl:value-of select="replace($datetime, $match, '$1/$2/$3 ')"/>
+                <xsl:variable name="hour" select="number(replace($datetime, $match, '$4'))"/>
+                <xsl:choose>
+                    <xsl:when test="$hour = 0">
+                        12
+                        <xsl:value-of select="replace($datetime, $match, ':$5 AM $7')"/>
+                    </xsl:when>
+                    <xsl:when test="$hour &lt; 12">
+                        <xsl:value-of select="$hour"/>
+                        <xsl:value-of select="replace($datetime, $match, ':$5 AM $7')"/>
+                    </xsl:when>
+                    <xsl:when test="$hour = 12">
+                        12
+                        <xsl:value-of select="replace($datetime, $match, ':$5 PM $7')"/>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:value-of select="$hour - 12"/>
+                        <xsl:value-of select="replace($datetime, $match, ':$5 PM $7')"/>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:value-of select="$datetime"/>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
     <xsl:template match="/">
         <html>
 			<xsl:if test="notification_data/languages/string">
@@ -34,6 +65,8 @@
 					<xsl:if test="notification_data/short_loans='false'">
 						<strong>@@message@@</strong>
 					</xsl:if>
+					<br/>
+                    Please return or <a href="https://librarysearch.bgsu.edu/discovery/account?vid=01OHIOLINK_BGSU:BGSU">renew</a> materials by the due date to avoid overdue fines. Not all items may be able to be renewed.
                 </p>
 
                 <div class="indent">
@@ -53,7 +86,11 @@
     						<td><xsl:value-of select="title"/></td>
     						<td><xsl:value-of select="description"/></td>
     						<td><xsl:value-of select="author"/></td>
-    						<td><xsl:value-of select="due_date"/></td>
+                            <td>
+                                <xsl:call-template name="formatDateTime">
+                                    <xsl:with-param name="datetime" select="new_due_date_str"/>
+                                </xsl:call-template>
+                            </td>
     						<td><xsl:value-of select="library_name"/></td>
     					</tr>
 					</xsl:for-each>
