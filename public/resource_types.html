@@ -565,14 +565,22 @@
         width="60" title="icon_newspapers.png"></p>
 <p>The types technical_reports, research_datasets, and websites are currently defined in <a href="https://knowledge.exlibrisgroup.com/Primo/Product_Documentation/020Primo_VE/Primo_VE_(English)/100Loading_Records_from_External_Sources_into_Primo_VE/Using_the_Mapping_Table_to_Map_Resource_Types">Dublin Core type to Discovery Type mapping</a>.</p>
 <style>th{white-space: nowrap;}tr :nth-last-child(-n+3){text-align:center}</style>
-<script src="https://lib.bgsu.edu/template/2.0.0-b20/template.js"></script>
-<script src="https://lib.bgsu.edu/template/2.0.0-b20/common.js"></script>
+<script src="https://lib.bgsu.edu/template/2.0.0-b23/template.js"></script>
+<script src="https://lib.bgsu.edu/template/2.0.0-b23/common.js"></script>
 <script>
 bgsu_template.setup({
     meta: true,
     main: {
         id: 'content',
         top: 'top',
+    },
+    acc: {
+        statement: `
+            If this resource is not accessible to you, please email:
+            <a href="mailto:accessibility@libanswers.bgsu.edu">
+            accessibility@libanswers.bgsu.edu</a>,
+            so that we can explore solutions with you.
+        `
     },
     unit: {
         thin: 'University',

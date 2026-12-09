@@ -123,7 +123,7 @@
             <td id="Slots_HAYES">HAYES</td>
             <td>1</td>
             <td>Hayes</td>
-            <td>Hayes Presidentail Library</td>
+            <td>Hayes Presidential Library</td>
             <td></td>
             <td><a href="#Profile_Hayes">Hayes</a></td>
         </tr>
@@ -259,10 +259,10 @@
             <td></td>
         </tr>
         <tr>
-            <td rowspan="2" id="Profile_SC_MUSIC">SC_MUSIC</td>
-            <td rowspan="2">Music Library and Bill Schurk Sound Archives</td>
-            <td rowspan="2">Local Data</td>
-            <td rowspan="2">No</td>
+            <td rowspan="3" id="Profile_SC_MUSIC">SC_MUSIC</td>
+            <td rowspan="3">Music Library and Bill Schurk Sound Archives</td>
+            <td rowspan="3">Local Data</td>
+            <td rowspan="3">No</td>
             <td><a href="#Scope_IZ_Library_MUSIC">IZ_Library_MUSIC</a></td>
             <td></td>
             <td></td>
@@ -272,6 +272,14 @@
         </tr>
         <tr>
             <td><a href="#Scope_IZ_Offsite_MUSIC">IZ_Offsite_MUSIC</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td><a href="#Scope_IZ_Offsite_MUSIC_2">IZ_Offsite_MUSIC_2</a></td>
             <td></td>
             <td></td>
             <td></td>
@@ -541,6 +549,21 @@
             <td>Music Open Stacks - Offsite</td>
         </tr>
         <tr>
+            <td rowspan="2" id="Scope_IZ_Offsite_MUSIC_2">IZ_Offsite_MUSIC_2</td>
+            <td rowspan="2">Music Library and Bill Schurk Sound Archives - Offsite 2</td>
+            <td rowspan="2">My Institution</td>
+            <td></td>
+            <td>Location</td>
+            <td>Equals</td>
+            <td>Archival Collections - Offsite</td>
+        </tr>
+        <tr>
+            <td>Or</td>
+            <td>Location</td>
+            <td>Equals</td>
+            <td>Mediated Archival Sound Recordings</td>
+        </tr>
+        <tr>
             <td rowspan="2" id="Scope_IZ_Offsite_PCL">IZ_Offsite_PCL</td>
             <td rowspan="2">Browned Popular Culture Library - Offsite</td>
             <td rowspan="2">My Institution</td>
@@ -558,14 +581,22 @@
     </tbody>
 </table>
 
-<script src="https://lib.bgsu.edu/template/2.0.0-b20/template.js"></script>
-<script src="https://lib.bgsu.edu/template/2.0.0-b20/common.js"></script>
+<script src="https://lib.bgsu.edu/template/2.0.0-b23/template.js"></script>
+<script src="https://lib.bgsu.edu/template/2.0.0-b23/common.js"></script>
 <script>
 bgsu_template.setup({
     meta: true,
     main: {
         id: 'content',
         top: 'top',
+    },
+    acc: {
+        statement: `
+            If this resource is not accessible to you, please email:
+            <a href="mailto:accessibility@libanswers.bgsu.edu">
+            accessibility@libanswers.bgsu.edu</a>,
+            so that we can explore solutions with you.
+        `
     },
     unit: {
         thin: 'University',
